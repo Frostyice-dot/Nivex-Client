@@ -1,3 +1,4 @@
+
 package com.nivex;
 
 import com.mojang.logging.LogUtils;
@@ -32,5 +33,10 @@ public class Nivex {
 
         LOGGER.info("Nivex Client initialized!");
         LOGGER.info("Registered modules: {}", MODULE_MANAGER.getModules().size());
+
+        LOGGER.info(
+            "Test Module registered: {}",
+            MODULE_MANAGER.isRegistered("Test Module")
+        );
     }
 }
