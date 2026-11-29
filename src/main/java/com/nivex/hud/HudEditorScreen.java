@@ -5,9 +5,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-
-import org.lwjgl.glfw.GLFW;
 
 public class HudEditorScreen extends Screen {
 
@@ -94,8 +93,9 @@ public class HudEditorScreen extends Screen {
             0xFFFFFFFF
         );
 
-        // Draw HUD element outlines while editing
-        for (HudElement element : com.nivex.NivexClient.HUD_MANAGER.getElements()) {
+        for (HudElement element :
+                com.nivex.NivexClient.HUD_MANAGER.getElements()) {
+
             if (!element.isEnabled()) {
                 continue;
             }
@@ -130,12 +130,16 @@ public class HudEditorScreen extends Screen {
 
     @Override
     public boolean mouseClicked(
-            double mouseX,
-            double mouseY,
-            int button
+            MouseButtonEvent event,
+            boolean isDoubleClick
     ) {
-        if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
-            for (HudElement element : com.nivex.NivexClient.HUD_MANAGER.getElements()) {
+        if (event.button() == 0) {
+            double mouseX = event.x();
+            double mouseY = event.y();
+
+            for (HudElement element :
+                    com.nivex.NivexClient.HUD_MANAGER.getElements()) {
+
                 if (!element.isEnabled()) {
                     continue;
                 }
@@ -155,42 +159,34 @@ public class HudEditorScreen extends Screen {
             }
         }
 
-        return super.mouseClicked(mouseX, mouseY, button);
+        return super.mouseClicked(event, isDoubleClick);
     }
 
     @Override
     public boolean mouseDragged(
-            double mouseX,
-            double mouseY,
-            int button,
+            MouseButtonEvent event,
             double dragX,
             double dragY
     ) {
         if (selectedElement != null &&
             selectedElement.isDragging() &&
-            button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
+            event.button() == 0) {
 
-            selectedElement.drag(mouseX, mouseY);
+            selectedElement.drag(event.x(), event.y());
             return true;
         }
 
-        return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+        return super.mouseDragged(event, dragX, dragY);
     }
 
     @Override
-    public boolean mouseReleased(
-            double mouseX,
-            double mouseY,
-            int button
-    ) {
-        if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT &&
-            selectedElement != null) {
-
+    public boolean mouseReleased(MouseButtonEvent event) {
+        if (event.button() == 0 && selectedElement != null) {
             selectedElement.stopDragging();
             selectedElement = null;
         }
 
-        return super.mouseReleased(mouseX, mouseY, button);
+        return super.mouseReleased(event);
     }
 
     @Override
