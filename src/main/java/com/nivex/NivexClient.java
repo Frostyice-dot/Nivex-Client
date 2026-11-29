@@ -5,6 +5,7 @@ import com.nivex.gui.NivexClickGui;
 import com.nivex.hud.HudManager;
 import com.nivex.hud.FpsHudElement;
 import com.nivex.hud.CoordinatesHudElement;
+import com.nivex.hud.KeystrokesHudElement;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
@@ -13,6 +14,7 @@ import net.minecraft.client.Minecraft;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
@@ -48,8 +50,10 @@ public class NivexClient {
 
         HUD_MANAGER.register(new FpsHudElement());
         HUD_MANAGER.register(new CoordinatesHudElement());
+        HUD_MANAGER.register(new KeystrokesHudElement());
 
         modEventBus.addListener(NivexClient::registerKeyMappings);
+
         NeoForge.EVENT_BUS.addListener(NivexClient::onClientTick);
         NeoForge.EVENT_BUS.addListener(NivexClient::onRenderGui);
     }
@@ -76,6 +80,7 @@ public class NivexClient {
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
         Nivex.LOGGER.info("Nivex Client setup complete!");
+
         Nivex.LOGGER.info(
             "Minecraft username: {}",
             Minecraft.getInstance().getUser().getName()
