@@ -4,12 +4,12 @@ package com.nivex;
 import com.nivex.gui.NivexClickGui;
 import com.nivex.hud.HudManager;
 import com.nivex.hud.FpsHudElement;
+import com.nivex.hud.CoordinatesHudElement;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -47,6 +47,7 @@ public class NivexClient {
         );
 
         HUD_MANAGER.register(new FpsHudElement());
+        HUD_MANAGER.register(new CoordinatesHudElement());
 
         modEventBus.addListener(NivexClient::registerKeyMappings);
         NeoForge.EVENT_BUS.addListener(NivexClient::onClientTick);
