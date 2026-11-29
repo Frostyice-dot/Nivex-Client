@@ -1,7 +1,10 @@
+
 package com.nivex;
 
 import com.mojang.logging.LogUtils;
 import org.slf4j.Logger;
+
+import com.nivex.modules.ModuleManager;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -16,14 +19,16 @@ public class Nivex {
 
     public static final Logger LOGGER = LogUtils.getLogger();
 
+    public static final ModuleManager MODULE_MANAGER = new ModuleManager();
+
     public Nivex(IEventBus modEventBus, ModContainer modContainer) {
 
         modContainer.registerConfig(
-            ModConfig.Type.COMMON,
-            Config.SPEC
+                ModConfig.Type.COMMON,
+                Config.SPEC
         );
 
         LOGGER.info("Nivex Client initialized!");
+        LOGGER.info("Module system initialized!");
     }
 }
-
