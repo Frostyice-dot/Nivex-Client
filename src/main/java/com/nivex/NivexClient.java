@@ -7,6 +7,7 @@ import com.nivex.hud.FpsHudElement;
 import com.nivex.hud.CoordinatesHudElement;
 import com.nivex.hud.KeystrokesHudElement;
 import com.nivex.hud.PingHudElement;
+import com.nivex.hud.WatermarkHudElement;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
@@ -53,6 +54,7 @@ public class NivexClient {
         HUD_MANAGER.register(new CoordinatesHudElement());
         HUD_MANAGER.register(new KeystrokesHudElement());
         HUD_MANAGER.register(new PingHudElement());
+        HUD_MANAGER.register(new WatermarkHudElement());
 
         modEventBus.addListener(NivexClient::registerKeyMappings);
 
