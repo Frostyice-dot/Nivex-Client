@@ -1,25 +1,56 @@
 
 package com.nivex;
 
+import com.nivex.gui.NivexClickGui;
+import com.mojang.blaze3d.platform.InputConstants;
+
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
-import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.Lazy;
 
 @Mod(value = Nivex.MOD_ID, dist = Dist.CLIENT)
 @EventBusSubscriber(modid = Nivex.MOD_ID, value = Dist.CLIENT)
 public class NivexClient {
 
-    public NivexClient(ModContainer container) {
+    private static final Lazy<KeyMapping> OPEN_GUI =
+        Lazy.of(() -> new KeyMapping(
+            "key.nivex.open_gui",
+            InputConstants.Type.KEYSYM,
+            InputConstants.KEY_RSHIFT,
+            KeyMapping.Category.MISC
+        ));
+
+    public NivexClient(IEventBus modEventBus, ModContainer container) {
+
         container.registerExtensionPoint(
-            IConfigScreenFactory.class,
-            ConfigurationScreen::new
+            net.neoforged.neoforge.client.gui.IConfigScreenFactory.class,
+            net.neoforged.neoforge.client.gui.ConfigurationScreen::new
         );
+
+        modEventBus.addListener(NivexClient::registerKeyMappings);
+        NeoForge.EVENT_BUS.addListener(NivexClient::onClientTick);
+    }
+
+    private static void registerKeyMappings(RegisterKeyMappingsEvent event) {
+        event.register(OPEN_GUI.get());
+    }
+
+    private static void onClientTick(ClientTickEvent.Post event) {
+        while (OPEN_GUI.get().consumeClick()) {
+            Minecraft.getInstance().setScreen(new NivexClickGui());
+        }
     }
 
     @SubscribeEvent
