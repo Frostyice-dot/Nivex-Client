@@ -19,6 +19,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
@@ -49,6 +50,7 @@ public class NivexClient {
 
         modEventBus.addListener(NivexClient::registerKeyMappings);
         NeoForge.EVENT_BUS.addListener(NivexClient::onClientTick);
+        NeoForge.EVENT_BUS.addListener(NivexClient::onRenderGui);
     }
 
     private static void registerKeyMappings(RegisterKeyMappingsEvent event) {
@@ -59,6 +61,15 @@ public class NivexClient {
         while (OPEN_GUI.get().consumeClick()) {
             Minecraft.getInstance().setScreen(new NivexClickGui());
         }
+    }
+
+    private static void onRenderGui(RenderGuiEvent.Post event) {
+        Minecraft minecraft = Minecraft.getInstance();
+
+        HUD_MANAGER.render(
+            event.getGuiGraphics(),
+            minecraft
+        );
     }
 
     @SubscribeEvent
