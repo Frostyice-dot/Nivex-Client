@@ -6,6 +6,7 @@ import com.nivex.hud.HudManager;
 import com.nivex.hud.FpsHudElement;
 import com.nivex.hud.CoordinatesHudElement;
 import com.nivex.hud.KeystrokesHudElement;
+import com.nivex.hud.PingHudElement;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
@@ -51,6 +52,7 @@ public class NivexClient {
         HUD_MANAGER.register(new FpsHudElement());
         HUD_MANAGER.register(new CoordinatesHudElement());
         HUD_MANAGER.register(new KeystrokesHudElement());
+        HUD_MANAGER.register(new PingHudElement());
 
         modEventBus.addListener(NivexClient::registerKeyMappings);
 
@@ -80,7 +82,6 @@ public class NivexClient {
     @SubscribeEvent
     static void onClientSetup(FMLClientSetupEvent event) {
         Nivex.LOGGER.info("Nivex Client setup complete!");
-
         Nivex.LOGGER.info(
             "Minecraft username: {}",
             Minecraft.getInstance().getUser().getName()
