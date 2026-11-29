@@ -184,23 +184,25 @@ public class NivexClickGui extends Screen {
             float partialTick
     ) {
 
-        this.renderBackground(graphics, mouseX, mouseY, partialTick);
+        // Dark background without the blur effect
+        graphics.fill(
+            0, 0,
+            this.width, this.height,
+            0x99000000
+        );
 
         int left = (this.width - PANEL_WIDTH) / 2;
         int top = (this.height - PANEL_HEIGHT) / 2;
         int right = left + PANEL_WIDTH;
         int bottom = top + PANEL_HEIGHT;
 
-        // Main panel
         graphics.fill(left, top, right, bottom, 0xF0101010);
 
-        // Grayscale gradient header
         graphics.fillGradient(
             left, top, right, top + 3,
             0xFFFFFFFF, 0xFF777777
         );
 
-        // Header
         graphics.drawString(
             this.font,
             "NIVEX CLIENT",
@@ -217,7 +219,6 @@ public class NivexClickGui extends Screen {
             0xFFAAAAAA
         );
 
-        // Sidebar
         graphics.fill(
             left + 8,
             top + 53,
@@ -226,7 +227,6 @@ public class NivexClickGui extends Screen {
             0xFF181818
         );
 
-        // Content panel
         graphics.fill(
             left + 140,
             top + 53,
