@@ -1,4 +1,3 @@
-
 package com.nivex.modules;
 
 import java.util.ArrayList;
@@ -28,5 +27,9 @@ public class ModuleManager {
                 .filter(module -> module.getName().equalsIgnoreCase(name))
                 .findFirst()
                 .orElse(null);
+    }
+
+    public boolean isRegistered(String name) {
+        return getModule(name) != null;
     }
 }
