@@ -1,6 +1,12 @@
 
 package com.nivex.modules;
 
+import com.nivex.settings.Setting;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 public abstract class Module {
 
     private final String name;
@@ -9,7 +15,13 @@ public abstract class Module {
 
     private boolean enabled = false;
 
-    public Module(String name, String description, ModuleCategory category) {
+    private final List<Setting<?>> settings = new ArrayList<>();
+
+    public Module(
+            String name,
+            String description,
+            ModuleCategory category
+    ) {
         this.name = name;
         this.description = description;
         this.category = category;
@@ -53,5 +65,21 @@ public abstract class Module {
     }
 
     protected void onDisable() {
+    }
+
+    protected void addSetting(Setting<?> setting) {
+        settings.add(setting);
+    }
+
+    public List<Setting<?>> getSettings() {
+        return Collections.unmodifiableList(settings);
+    }
+
+    public Setting<?> getSetting(String name) {
+        return settings.stream()
+                .filter(setting ->
+                    setting.getName().equalsIgnoreCase(name))
+                .findFirst()
+                .orElse(null);
     }
 }
