@@ -4,6 +4,10 @@ package com.nivex.gui;
 import com.nivex.Nivex;
 import com.nivex.modules.Module;
 import com.nivex.modules.ModuleCategory;
+import com.nivex.settings.BooleanSetting;
+import com.nivex.settings.ModeSetting;
+import com.nivex.settings.NumberSetting;
+import com.nivex.settings.Setting;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -23,7 +27,6 @@ public class NivexClickGui extends Screen {
 
     @Override
     protected void init() {
-
         int left = (this.width - PANEL_WIDTH) / 2;
         int top = (this.height - PANEL_HEIGHT) / 2;
 
@@ -37,7 +40,7 @@ public class NivexClickGui extends Screen {
         addCategoryButton("Misc", ModuleCategory.MISC, left, buttonY + 135);
         addCategoryButton("Performance", ModuleCategory.PERFORMANCE, left, buttonY + 162);
 
-        addModuleButtons(left, top);
+        addModuleWidgets(left, top);
     }
 
     private void addCategoryButton(
@@ -62,30 +65,18 @@ public class NivexClickGui extends Screen {
         );
     }
 
-    private void addModuleButtons(int left, int top) {
-
+    private void addModuleWidgets(int left, int top) {
         var modules = Nivex.MODULE_MANAGER.getModules(selectedCategory);
 
         int moduleY = top + 105;
 
-        if (modules.isEmpty()) {
-            return;
-        }
-
         for (Module module : modules) {
 
-            String status = module.isEnabled() ? "ON" : "OFF";
-
             Button moduleButton = Button.builder(
-                Component.literal(module.getName() + " [" + status + "]"),
+                getModuleLabel(module),
                 button -> {
                     module.toggle();
-
-                    String newStatus = module.isEnabled() ? "ON" : "OFF";
-
-                    button.setMessage(
-                        Component.literal(module.getName() + " [" + newStatus + "]")
-                    );
+                    button.setMessage(getModuleLabel(module));
                 }
             )
             .bounds(left + 153, moduleY, 280, 22)
@@ -94,7 +85,95 @@ public class NivexClickGui extends Screen {
             this.addRenderableWidget(moduleButton);
 
             moduleY += 30;
+
+            for (Setting<?> setting : module.getSettings()) {
+                addSettingWidget(setting, left + 153, moduleY);
+                moduleY += 28;
+            }
         }
+    }
+
+    private Component getModuleLabel(Module module) {
+        return Component.literal(
+            module.getName() + " [" +
+            (module.isEnabled() ? "ON" : "OFF") + "]"
+        );
+    }
+
+    private void addSettingWidget(
+            Setting<?> setting,
+            int x,
+            int y
+    ) {
+
+        if (setting instanceof BooleanSetting booleanSetting) {
+
+            Button button = Button.builder(
+                getBooleanLabel(booleanSetting),
+                b -> {
+                    booleanSetting.toggle();
+                    b.setMessage(getBooleanLabel(booleanSetting));
+                }
+            )
+            .bounds(x, y, 280, 22)
+            .build();
+
+            this.addRenderableWidget(button);
+
+        } else if (setting instanceof NumberSetting numberSetting) {
+
+            Button decrease = Button.builder(
+                Component.literal("-"),
+                b -> {
+                    numberSetting.setValue(
+                        numberSetting.getValue() - numberSetting.getIncrement()
+                    );
+                }
+            )
+            .bounds(x + 190, y, 30, 22)
+            .build();
+
+            Button increase = Button.builder(
+                Component.literal("+"),
+                b -> {
+                    numberSetting.setValue(
+                        numberSetting.getValue() + numberSetting.getIncrement()
+                    );
+                }
+            )
+            .bounds(x + 225, y, 30, 22)
+            .build();
+
+            this.addRenderableWidget(decrease);
+            this.addRenderableWidget(increase);
+
+        } else if (setting instanceof ModeSetting modeSetting) {
+
+            Button button = Button.builder(
+                getModeLabel(modeSetting),
+                b -> {
+                    modeSetting.setNextMode();
+                    b.setMessage(getModeLabel(modeSetting));
+                }
+            )
+            .bounds(x, y, 280, 22)
+            .build();
+
+            this.addRenderableWidget(button);
+        }
+    }
+
+    private Component getBooleanLabel(BooleanSetting setting) {
+        return Component.literal(
+            setting.getName() + " [" +
+            (setting.isEnabled() ? "ON" : "OFF") + "]"
+        );
+    }
+
+    private Component getModeLabel(ModeSetting setting) {
+        return Component.literal(
+            setting.getName() + ": " + setting.getValue()
+        );
     }
 
     @Override
@@ -113,10 +192,7 @@ public class NivexClickGui extends Screen {
         int bottom = top + PANEL_HEIGHT;
 
         // Main panel
-        graphics.fill(
-            left, top, right, bottom,
-            0xF0101010
-        );
+        graphics.fill(left, top, right, bottom, 0xF0101010);
 
         // Grayscale gradient header
         graphics.fillGradient(
@@ -150,7 +226,7 @@ public class NivexClickGui extends Screen {
             0xFF181818
         );
 
-        // Main content
+        // Content panel
         graphics.fill(
             left + 140,
             top + 53,
@@ -169,8 +245,8 @@ public class NivexClickGui extends Screen {
 
         graphics.drawString(
             this.font,
-            "Registered modules: "
-                + Nivex.MODULE_MANAGER.getModules(selectedCategory).size(),
+            "Registered modules: " +
+            Nivex.MODULE_MANAGER.getModules(selectedCategory).size(),
             left + 153,
             top + 83,
             0xFFAAAAAA
