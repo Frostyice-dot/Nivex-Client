@@ -2,6 +2,9 @@
 package com.nivex;
 
 import com.nivex.gui.NivexClickGui;
+import com.nivex.hud.HudManager;
+import com.nivex.hud.FpsHudElement;
+
 import com.mojang.blaze3d.platform.InputConstants;
 
 import net.minecraft.client.KeyMapping;
@@ -10,19 +13,22 @@ import net.minecraft.network.chat.Component;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.gui.ConfigurationScreen;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.Lazy;
 
 @Mod(value = Nivex.MOD_ID, dist = Dist.CLIENT)
 @EventBusSubscriber(modid = Nivex.MOD_ID, value = Dist.CLIENT)
 public class NivexClient {
+
+    public static final HudManager HUD_MANAGER = new HudManager();
 
     private static final Lazy<KeyMapping> OPEN_GUI =
         Lazy.of(() -> new KeyMapping(
@@ -35,9 +41,11 @@ public class NivexClient {
     public NivexClient(IEventBus modEventBus, ModContainer container) {
 
         container.registerExtensionPoint(
-            net.neoforged.neoforge.client.gui.IConfigScreenFactory.class,
-            net.neoforged.neoforge.client.gui.ConfigurationScreen::new
+            IConfigScreenFactory.class,
+            ConfigurationScreen::new
         );
+
+        HUD_MANAGER.register(new FpsHudElement());
 
         modEventBus.addListener(NivexClient::registerKeyMappings);
         NeoForge.EVENT_BUS.addListener(NivexClient::onClientTick);
