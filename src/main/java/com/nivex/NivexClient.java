@@ -3,6 +3,7 @@ package com.nivex;
 
 import com.nivex.gui.NivexClickGui;
 import com.nivex.hud.HudManager;
+import com.nivex.hud.HudEditorScreen;
 import com.nivex.hud.FpsHudElement;
 import com.nivex.hud.CoordinatesHudElement;
 import com.nivex.hud.KeystrokesHudElement;
@@ -43,6 +44,14 @@ public class NivexClient {
             KeyMapping.Category.MISC
         ));
 
+    private static final Lazy<KeyMapping> OPEN_HUD_EDITOR =
+        Lazy.of(() -> new KeyMapping(
+            "key.nivex.open_hud_editor",
+            InputConstants.Type.KEYSYM,
+            InputConstants.KEY_RCONTROL,
+            KeyMapping.Category.MISC
+        ));
+
     public NivexClient(IEventBus modEventBus, ModContainer container) {
 
         container.registerExtensionPoint(
@@ -64,11 +73,18 @@ public class NivexClient {
 
     private static void registerKeyMappings(RegisterKeyMappingsEvent event) {
         event.register(OPEN_GUI.get());
+        event.register(OPEN_HUD_EDITOR.get());
     }
 
     private static void onClientTick(ClientTickEvent.Post event) {
+        Minecraft minecraft = Minecraft.getInstance();
+
         while (OPEN_GUI.get().consumeClick()) {
-            Minecraft.getInstance().setScreen(new NivexClickGui());
+            minecraft.setScreen(new NivexClickGui());
+        }
+
+        while (OPEN_HUD_EDITOR.get().consumeClick()) {
+            minecraft.setScreen(new HudEditorScreen());
         }
     }
 
