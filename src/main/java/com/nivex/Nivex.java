@@ -7,6 +7,7 @@ import com.nivex.modules.ModuleManager;
 import com.nivex.modules.TestModule;
 import com.nivex.modules.StorageEspModule;
 import com.nivex.modules.BlockEspModule;
+import com.nivex.modules.PlayerEspModule;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -18,7 +19,6 @@ public class Nivex {
 
     public static final String MOD_ID = "nivex";
     public static final String MOD_NAME = "Nivex Client";
-
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public static final ModuleManager MODULE_MANAGER = new ModuleManager();
@@ -30,17 +30,9 @@ public class Nivex {
         MODULE_MANAGER.register(new TestModule());
         MODULE_MANAGER.register(new StorageEspModule());
         MODULE_MANAGER.register(new BlockEspModule());
+        MODULE_MANAGER.register(new PlayerEspModule());
 
         LOGGER.info("Nivex Client initialized!");
         LOGGER.info("Registered modules: {}", MODULE_MANAGER.getModules().size());
-
-        LOGGER.info("Test Module registered: {}",
-                MODULE_MANAGER.isRegistered("Test Module"));
-
-        LOGGER.info("Storage ESP registered: {}",
-                MODULE_MANAGER.isRegistered("Storage ESP"));
-
-        LOGGER.info("Block ESP registered: {}",
-                MODULE_MANAGER.isRegistered("Block ESP"));
     }
 }
