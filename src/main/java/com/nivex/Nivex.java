@@ -8,6 +8,7 @@ import com.nivex.modules.TestModule;
 import com.nivex.modules.StorageEspModule;
 import com.nivex.modules.BlockEspModule;
 import com.nivex.modules.PlayerEspModule;
+import com.nivex.modules.MobEspModule;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -31,6 +32,7 @@ public class Nivex {
         MODULE_MANAGER.register(new StorageEspModule());
         MODULE_MANAGER.register(new BlockEspModule());
         MODULE_MANAGER.register(new PlayerEspModule());
+        MODULE_MANAGER.register(new MobEspModule());
 
         LOGGER.info("Nivex Client initialized!");
         LOGGER.info("Registered modules: {}", MODULE_MANAGER.getModules().size());
