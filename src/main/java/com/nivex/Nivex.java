@@ -1,3 +1,4 @@
+
 package com.nivex;
 
 import com.mojang.logging.LogUtils;
@@ -13,6 +14,14 @@ import com.nivex.modules.CustomCrosshairModule;
 import com.nivex.modules.NameTagsModule;
 import com.nivex.modules.TracersModule;
 import com.nivex.modules.FullbrightModule;
+import com.nivex.modules.ItemPhysicsModule;
+import com.nivex.modules.NoRenderModule;
+import com.nivex.modules.CustomSkyModule;
+import com.nivex.modules.FogModule;
+import com.nivex.modules.ChamsModule;
+import com.nivex.modules.TrailEffectsModule;
+import com.nivex.modules.ParticlesModule;
+import com.nivex.modules.NoParticlesModule;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -33,6 +42,7 @@ public class Nivex {
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
 
         MODULE_MANAGER.register(new TestModule());
+
         MODULE_MANAGER.register(new StorageEspModule());
         MODULE_MANAGER.register(new BlockEspModule());
         MODULE_MANAGER.register(new PlayerEspModule());
@@ -41,6 +51,14 @@ public class Nivex {
         MODULE_MANAGER.register(new NameTagsModule());
         MODULE_MANAGER.register(new TracersModule());
         MODULE_MANAGER.register(new FullbrightModule());
+        MODULE_MANAGER.register(new ItemPhysicsModule());
+        MODULE_MANAGER.register(new NoRenderModule());
+        MODULE_MANAGER.register(new CustomSkyModule());
+        MODULE_MANAGER.register(new FogModule());
+        MODULE_MANAGER.register(new ChamsModule());
+        MODULE_MANAGER.register(new TrailEffectsModule());
+        MODULE_MANAGER.register(new ParticlesModule());
+        MODULE_MANAGER.register(new NoParticlesModule());
 
         LOGGER.info("Nivex Client initialized!");
         LOGGER.info("Registered modules: {}", MODULE_MANAGER.getModules().size());
