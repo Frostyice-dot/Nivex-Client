@@ -9,6 +9,7 @@ import com.nivex.modules.StorageEspModule;
 import com.nivex.modules.BlockEspModule;
 import com.nivex.modules.PlayerEspModule;
 import com.nivex.modules.MobEspModule;
+import com.nivex.modules.CustomCrosshairModule;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -33,6 +34,7 @@ public class Nivex {
         MODULE_MANAGER.register(new BlockEspModule());
         MODULE_MANAGER.register(new PlayerEspModule());
         MODULE_MANAGER.register(new MobEspModule());
+        MODULE_MANAGER.register(new CustomCrosshairModule());
 
         LOGGER.info("Nivex Client initialized!");
         LOGGER.info("Registered modules: {}", MODULE_MANAGER.getModules().size());
